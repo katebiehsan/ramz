@@ -111,7 +111,7 @@ export class JavaEngine {
   }
 
   /** Uebersetzt die Quelle als Main.java und fuehrt sie aus. */
-  async run(source, { onOutput, onPhase } = {}) {
+  async run(source, { onOutput, onPhase, jars = [], main = 'Main', args = [] } = {}) {
     const generation = ++this.#generation;
     const stopped = () => generation !== this.#generation;
     // Nicht gelesene Eingaben duerfen nicht in den naechsten Lauf rutschen.
@@ -128,16 +128,23 @@ export class JavaEngine {
       const dir = `/tmp/build${++this.#builds}`;
       this.#worker.postMessage({ type: 'file', path: '/str/Main.java', data: encoder.encode(source) });
       onPhase?.('compile');
-      const compiled = await this.#start('com.sun.tools.javac.Main', [], ['-d', dir, '-encoding', 'UTF-8', '-proc:none', '/str/Main.java']);
+      const extra = jars.map((name) => this.lib(name));
+      const classpath = extra.length ? ['-cp', extra.join(':')] : [];
+      const compiled = await this.#start('com.sun.tools.javac.Main', [], ['-d', dir, '-encoding', 'UTF-8', '-proc:none', ...classpath, '/str/Main.java']);
       if (compiled.stopped || stopped()) return { stopped: true };
       if (compiled.code !== 0) return { compileError: true, code: compiled.code };
       onPhase?.('run');
-      const result = await this.#start('Main', [dir], []);
+      const result = await this.#start(main, [dir, ...extra], args);
       return stopped() ? { stopped: true } : result;
     } catch (error) {
       if (stopped()) return { stopped: true };
       throw error;
     }
+  }
+
+  /** Pfad einer JAR-Datei aus dem Ordner lib/ neben der Seite, aus Sicht von Java. */
+  lib(name) {
+    return `/app/lib/${name}`;
   }
 
   input(text) {

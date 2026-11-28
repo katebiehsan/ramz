@@ -30,3 +30,10 @@ Kein Build-Schritt: Datei ändern, committen, fertig.
 - java-web: AGPL-3.0-only, Quellcode: https://github.com/Project516/java-web, Lizenztext in `vendor/java-web/LICENSE`
 - OpenJDK-Klassenbibliothek: Lizenztexte in `vendor/java-web/jdk/legal/`
 - JetBrains Mono: SIL Open Font License, `fonts/LICENSE.txt`
+
+## Vergleich mit CheerpJ
+
+`vergleich/` laesst java-web und CheerpJ 5 dieselben Pruefungen ausfuehren
+(Seite: /ramz/vergleich/). CheerpJ wird dabei vom Server von Leaning
+Technologies geladen. `vergleich/lib/junit.jar`: siehe HINWEIS.txt.
+

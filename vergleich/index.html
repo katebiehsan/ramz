@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Ramz Vergleich</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 5rem; align-items: center; gap: .75rem; }
+  .cols .state { text-align: right; }
+  /* Zwei Spalten: Erfolg nur ueber die Farbe, ohne Zusatz "OK". */
+  .cols .state.ok::before { content: none; }
+  .head { margin-top: .875rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line-soft); color: var(--text-2); font-size: .8125rem; }
+  .head span:not(:first-child) { text-align: right; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Vergleich</h1>
+    <p class="sub">java-web und CheerpJ 5 mit denselben Prüfungen auf diesem Gerät</p>
+  </header>
+
+  <section>
+    <p class="sub" id="summary" aria-live="polite">Dauert ein paar Minuten. Die Seite dabei offen und im Vordergrund lassen.</p>
+    <div class="actions">
+      <button id="start" class="primary">Beide testen</button>
+      <button id="copy" hidden>Ergebnis kopieren</button>
+    </div>
+    <pre id="reportText" class="detail" hidden></pre>
+    <div class="cols head" aria-hidden="true"><span>Prüfung</span><span>java-web</span><span>CheerpJ</span></div>
+    <ul id="tests" class="list"></ul>
+  </section>
+
+  <footer class="sub">
+    <a href="https://github.com/Project516/java-web">java-web</a> 0.1.3 (AGPL-3.0) liegt auf dieser Seite.
+    <a href="https://cheerpj.com/">CheerpJ</a> 5.0 wird vom Server von Leaning Technologies geladen (für private Nutzung kostenlos).
+    JUnit: <a href="lib/HINWEIS.txt">Hinweis</a>.
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

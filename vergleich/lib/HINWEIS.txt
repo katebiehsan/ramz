@@ -1,0 +1,4 @@
+junit.jar ist junit-platform-console-standalone 1.9.1 (JUnit 5), unveraendert
+aus dem Ubuntu-Paket "junit5" 5.10.1-1.
+Quelle: https://github.com/junit-team/junit5
+Lizenz: Eclipse Public License 2.0, https://www.eclipse.org/legal/epl-2.0/
