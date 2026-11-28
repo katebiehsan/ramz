@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ramz">
+<title>Ramz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ramz</h1>
+    <p class="sub">Testseite für echtes Java 25 auf diesem Gerät</p>
+  </header>
+
+  <section>
+    <h2>Selbsttest</h2>
+    <p class="sub" id="summary" aria-live="polite">Prüft acht Dinge, die der Editor braucht.</p>
+    <div class="actions">
+      <button id="test" class="primary">Alles testen</button>
+      <button id="copy" hidden>Ergebnis kopieren</button>
+    </div>
+    <pre id="reportText" class="detail" hidden></pre>
+    <ul id="tests" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Selbst ausprobieren</h2>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Java-Code"></textarea>
+    <div class="actions">
+      <button id="run" class="primary">Ausführen</button>
+      <button id="reset">Beispiel</button>
+      <button id="undo" hidden>Rückgängig</button>
+      <span id="status" class="sub" aria-live="polite"></span>
+    </div>
+    <pre id="out" aria-label="Ausgabe" aria-live="polite"></pre>
+    <form id="inputForm" hidden>
+      <input id="input" type="text" placeholder="Eingabe, dann Return" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="send" aria-label="Eingabe">
+    </form>
+  </section>
+
+  <section>
+    <h2>Dateien</h2>
+    <p class="sub">Importierte und vom Programm geschriebene Dateien. Im Code reicht der Dateiname.</p>
+    <ul id="files" class="list"></ul>
+    <p class="sub" id="noFiles">Noch keine Dateien.</p>
+    <div class="actions">
+      <button id="import">Datei importieren</button>
+      <input id="picker" type="file" multiple hidden>
+    </div>
+  </section>
+
+  <footer class="sub">Java läuft mit <a href="https://github.com/Project516/java-web">java-web</a> 0.1.3 (AGPL-3.0).</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
