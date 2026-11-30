@@ -1,0 +1,57 @@
+# Testet die veroeffentlichte Seite (GitHub Pages) in echten Browsern.
+# Liegt nur im Branch ci-test und laeuft nur bei einem Push dorthin.
+name: Vergleich testen
+on:
+  push:
+    branches: [ci-test]
+permissions:
+  contents: read
+concurrency:
+  group: vergleich
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: ${{ matrix.browser }} (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python -I .github/ci/test.py ${{ matrix.browser }}
+
+  safari:
+    name: ${{ matrix.target }} (Apple)
+    runs-on: macos-26
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [safari-mac, safari-ipad]
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install selenium
+      - run: sudo safaridriver --enable
+      - name: iPad-Simulator starten
+        if: matrix.target == 'safari-ipad'
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [(runtime, d['name'], d['udid']) for runtime, devices in json.load(sys.stdin)['devices'].items()
+                   if 'iOS' in runtime for d in devices if d['name'].startswith('iPad')]
+          found.sort()
+          print(found[-1][2])
+          sys.stderr.write(str(found[-1]) + '\n')
+          ")
+          echo "IPAD_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+      - run: '"$RUNNER_TEMP/venv/bin/python" -I .github/ci/test.py ${{ matrix.target }}'
