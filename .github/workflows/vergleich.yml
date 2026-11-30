@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: vergleich
+  group: vergleich-einzeln
   cancel-in-progress: true
 
 jobs:
